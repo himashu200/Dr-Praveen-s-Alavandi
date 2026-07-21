@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr Praveen's Alavandi · Vumax Eye Hospital</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #f8faff;
+            color: #1e2b3c;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header / nav */
+        .navbar {
+            background: #0b2a3b;
+            color: white;
+            padding: 18px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .navbar .container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo h1 {
+            font-size: 1.7rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            font-weight: 300;
+            color: #8fcbff;
+        }
+
+        .logo small {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 300;
+            color: #b6d9f0;
+            margin-top: 2px;
+        }
+
+        .nav-links a {
+            color: #f0f7fc;
+            margin-left: 28px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a:hover {
+            color: #b3e0ff;
+            border-bottom-color: #4c9cd8;
+        }
+
+        .nav-links a i {
+            margin-right: 6px;
+        }
+
+        /* hero / about */
+        .hero {
+            background: linear-gradient(145deg, #e8f2fa, #d4e6f5);
+            padding: 60px 0 50px;
+            border-bottom: 1px solid #c7dbe9;
+        }
+
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-text {
+            flex: 2;
+            min-width: 280px;
+        }
+
+        .hero-text h2 {
+            font-size: 2.6rem;
+            font-weight: 600;
+            color: #043144;
+            line-height: 1.2;
+        }
+
+        .hero-text h2 i {
+            color: #0f6b96;
+            margin-right: 8px;
+        }
+
+        .hero-text .tagline {
+            font-size: 1.2rem;
+            color: #1f4b63;
+            margin: 16px 0 10px;
+            font-weight: 400;
+            background: rgba(255,255,255,0.5);
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 30px;
+            backdrop-filter: blur(4px);
+        }
+
+        .hero-text p {
+            margin: 20px 0 16px;
+            font-size: 1.05rem;
+            color: #1a3a4e;
+            max-width: 600px;
+        }
+
+        .hero-contact {
+            background: white;
+            padding: 18px 24px;
+            border-radius: 40px;
+            box-shadow: 0 6px 16px rgba(0, 40, 60, 0.08);
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 24px 40px;
+            margin-top: 12px;
+        }
+
+        .hero-contact a {
+            color: #043144;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .hero-contact a i {
+            color: #1a7eb0;
+            margin-right: 10px;
+            width: 1.4rem;
+        }
+
+        .hero-image {
+            flex: 1;
+            min-width: 200px;
+            background: #b8d4e9;
+            padding: 40px 20px;
+            border-radius: 40px 10px 40px 10px;
+            text-align: center;
+            color: #043144;
+            box-shadow: inset 0 0 0 2px rgba(255,255,255,0.5);
+        }
+
+        .hero-image i {
+            font-size: 4.2rem;
+            color: #135b7a;
+            margin-bottom: 10px;
+        }
+
+        .hero-image h3 {
+            font-weight: 500;
+            font-size: 1.6rem;
+        }
+
+        /* section cards */
+        .section {
+            padding: 50px 0 40px;
+            border-bottom: 1px solid #dbe6ef;
+        }
+
+        .section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #043144;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: #1a7eb0;
+            font-size: 1.8rem;
+        }
+
+        .about-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .about-text {
+            flex: 2;
+            min-width: 260px;
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            margin-bottom: 16px;
+            color: #1c3344;
+        }
+
+        .about-highlight {
+            background: #eaf3fc;
+            padding: 20px 26px;
+            border-radius: 28px;
+            border-left: 6px solid #0f6b96;
+        }
+
+        .contact-details {
+            flex: 1;
+            min-width: 240px;
+            background: #ffffff;
+            padding: 24px 28px;
+            border-radius: 36px;
+            box-shadow: 0 6px 18px rgba(0, 20, 30, 0.06);
+        }
+
+        .contact-details h4 {
+            font-size: 1.2rem;
+            margin-bottom: 14px;
+            color: #043144;
+        }
+
+        .contact-details p {
+            margin: 12px 0;
+            font-size: 1rem;
+        }
+
+        .contact-details i {
+            width: 28px;
+            color: #1a7eb0;
+        }
+
+        .address-block {
+            background: #f2f9ff;
+            padding: 14px 18px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-style: normal;
+            border: 1px dashed #87b9d6;
+        }
+
+        /* legal cards */
+        .legal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 10px;
+        }
+
+        .legal-card {
+            background: white;
+            padding: 28px 24px;
+            border-radius: 32px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            border: 1px solid #dce8f2;
+            transition: 0.15s;
+        }
+
+        .legal-card:hover {
+            border-color: #8bb9da;
+            box-shadow: 0 10px 24px rgba(26, 126, 176, 0.06);
+        }
+
+        .legal-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #043144;
+            margin-bottom: 12px;
+        }
+
+        .legal-card h3 i {
+            color: #1a7eb0;
+            margin-right: 10px;
+        }
+
+        .legal-card p, .legal-card li {
+            color: #1f3f53;
+            font-size: 0.98rem;
+        }
+
+        .legal-card ul {
+            padding-left: 20px;
+            margin: 12px 0;
+        }
+
+        .legal-card ul li {
+            margin-bottom: 8px;
+        }
+
+        /* footer */
+        .footer {
+            background: #0b2a3b;
+            color: #d2e5f5;
+            padding: 28px 0 18px;
+            margin-top: 20px;
+        }
+
+        .footer .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .footer-left {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px 30px;
+        }
+
+        .footer a {
+            color: #b3d9f0;
+            text-decoration: none;
+            border-bottom: 1px dotted transparent;
+            transition: 0.2s;
+        }
+
+        .footer a:hover {
+            color: white;
+            border-bottom-color: #7eb9de;
+        }
+
+        .footer .copyright {
+            font-size: 0.95rem;
+        }
+
+        .footer .powered {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .footer i {
+            margin-right: 6px;
+        }
+
+        /* responsive */
+        @media (max-width: 750px) {
+            .navbar .container {
+                flex-direction: column;
+                align-items: start;
+                gap: 12px;
+            }
+            .nav-links a {
+                margin-left: 0;
+                margin-right: 22px;
+                font-size: 0.95rem;
+            }
+            .hero-text h2 {
+                font-size: 2rem;
+            }
+            .hero-contact {
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+            .footer .container {
+                flex-direction: column;
+                align-items: start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-text h2 {
+                font-size: 1.8rem;
+            }
+            .nav-links a {
+                display: inline-block;
+                margin-bottom: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-eye" style="color: #8fcbff; margin-right: 8px;"></i>Dr Praveen's Alavandi</h1>
+                <small><i class="fas fa-hospital-user"></i> Vumax Eye Hospital · Healthcare</small>
+            </div>
+            <div class="nav-links">
+                <a href="#about"><i class="fas fa-info-circle"></i> About</a>
+                <a href="#contact"><i class="fas fa-phone-alt"></i> Contact</a>
+                <a href="#privacy"><i class="fas fa-shield-alt"></i> Privacy</a>
+                <a href="#terms"><i class="fas fa-file-contract"></i> Terms</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero + quick about -->
+    <section class="hero" id="about">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <h2><i class="fas fa-stethoscope"></i> Vumax Eye Hospital</h2>
+                <div class="tagline"><i class="fas fa-heartbeat"></i>  Health Care · Excellence in eye care</div>
+                <p>Dr Praveen's Alavandi – Vumax Eye Hospital is a dedicated eye care facility in Mysore, offering comprehensive ophthalmology services with a patient-first approach.</p>
+                <div class="hero-contact">
+                    <a href="tel:+918971266190"><i class="fas fa-phone"></i> 8971266190</a>
+                    <a href="mailto:praveenalvandi50@gmail.com"><i class="fas fa-envelope"></i> praveenalvandi50@gmail.com</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-hospital"></i>
+                <h3>Eye Care</h3>
+                <p style="margin-top: 8px; font-weight: 300;">Mysore · Karnataka</p>
+                <p style="font-size: 0.9rem; margin-top: 12px; background: rgba(255,255,255,0.3); padding: 8px 12px; border-radius: 30px;">
+                    <i class="fas fa-map-pin"></i> Ward 21, No. 2914
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About + Contact Section (combined) -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-title"><i class="fas fa-address-card"></i> About Us</div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p><strong>Dr Praveen's Alavandi – Vumax Eye Hospital</strong> is a modern eye care centre committed to delivering high-quality ophthalmic services. With a blend of advanced diagnostic technology and compassionate care, we serve the community of Mysore and surrounding regions.</p>
+                    <div class="about-highlight">
+                        <i class="fas fa-quote-left" style="color: #0f6b96; margin-right: 6px;"></i> 
+                        Our mission is to preserve and restore vision through ethical, evidence-based practice. We believe in clear communication, patient dignity, and continuous improvement.
+                    </div>
+                    <p style="margin-top: 18px;"><i class="fas fa-check-circle" style="color: #0f6b96;"></i>  Comprehensive eye exams · Cataract · Glaucoma · Retina · Cornea · Pediatric ophthalmology</p>
+                </div>
+                <div class="contact-details" id="contact">
+                    <h4><i class="fas fa-address-book"></i> Contact & Location</h4>
+                    <p><i class="fas fa-phone-alt"></i> <a href="tel:+918971266190" style="color: #043144; text-decoration: none;">8971266190</a></p>
+                    <p><i class="fas fa-envelope"></i> <a href="mailto:praveenalvandi50@gmail.com" style="color: #043144; text-decoration: none;">praveenalvandi50@gmail.com</a></p>
+                    <div class="address-block">
+                        <i class="fas fa-map-marker-alt" style="width: 28px;"></i> 
+                        <strong>Ward 21</strong> , No. 2914 , CH55, Kantharajurs Road ,<br> 
+                        Saraswathipuram , Mysore 570009 , Karnataka
+                    </div>
+                    <p style="margin-top: 14px; font-size: 0.95rem; background: #e5f0fa; padding: 6px 14px; border-radius: 40px; display: inline-block;">
+                        <i class="fas fa-clock"></i> Mon–Sat : 9:00 AM – 7:00 PM
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Privacy & Terms + Copyright / powered -->
+    <section class="section" id="privacy">
+        <div class="container">
+            <div class="section-title"><i class="fas fa-gavel"></i> Legal & Policies</div>
+            <div class="legal-grid">
+                <!-- Privacy Policy -->
+                <div class="legal-card" id="privacy">
+                    <h3><i class="fas fa-user-secret"></i> Privacy Policy</h3>
+                    <p>At Dr Praveen's Alavandi – Vumax Eye Hospital, we respect your privacy. Any personal information you provide (name, contact, medical history) is used solely for treatment and communication purposes. We do not share or sell your data to third parties. All medical records are kept confidential in compliance with applicable healthcare regulations.</p>
+                    <ul>
+                        <li><i class="fas fa-check" style="color: #1a7eb0;"></i> Data collected with consent</li>
+                        <li><i class="fas fa-check" style="color: #1a7eb0;"></i> Secure storage & limited access</li>
+                        <li><i class="fas fa-check" style="color: #1a7eb0;"></i> You may request data removal</li>
+                    </ul>
+                    <p style="font-size: 0.9rem; margin-top: 12px;"><i class="far fa-calendar-alt"></i> Policy last updated: 2026</p>
+                </div>
+                <!-- Terms & Conditions -->
+                <div class="legal-card" id="terms">
+                    <h3><i class="fas fa-file-signature"></i> Terms & Conditions</h3>
+                    <p>By using our services and website, you agree to the following terms: all consultations and treatments are provided by qualified medical professionals. Appointments are subject to availability. We strive to provide accurate information, but medical outcomes may vary. Patients are advised to follow post-treatment care instructions.</p>
+                    <ul>
+                        <li><i class="fas fa-check" style="color: #1a7eb0;"></i> Tele-consultation available</li>
+                        <li><i class="fas fa-check" style="color: #1a7eb0;"></i> Insurance & payment options</li>
+                        <li><i class="fas fa-check" style="color: #1a7eb0;"></i> Cancellation policy: 24h notice</li>
+                    </ul>
+                    <p style="font-size: 0.9rem; margin-top: 12px;"><i class="far fa-clock"></i> Terms updated: 2026</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer with Copyright & Powered by -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-left">
+                <span class="copyright">
+                    <i class="far fa-copyright"></i> Dr Praveen's Alavandi – Vumax Eye Hospital 
+                </span>
+                <span class="powered">
+                    <i class="fas fa-bolt"></i> Powered by <strong>Vumax Eye Hospital</strong>
+                </span>
+            </div>
+            <div style="display: flex; gap: 18px; flex-wrap: wrap;">
+                <a href="#privacy"><i class="fas fa-shield-alt"></i> Privacy</a>
+                <a href="#terms"><i class="fas fa-file-contract"></i> Terms</a>
+                <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+            </div>
+        </div>
+        <div class="container" style="margin-top: 14px; border-top: 1px solid #1f4a5e; padding-top: 14px; font-size: 0.85rem; opacity: 0.8; display: flex; flex-wrap: wrap; justify-content: space-between;">
+            <span>Ward 21, No. 2914, CH55, Kantharajurs Road, Saraswathipuram, Mysore 570009, Karnataka</span>
+            <span><i class="fas fa-phone"></i> 8971266190</span>
+        </div>
+    </footer>
+
+    <!-- tiny disclaimer: all content is representative -->
+</body>
+</html>
